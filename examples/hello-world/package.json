@@ -1,0 +1,10 @@
+{
+  "name": "hello-world",
+  "version": "0.1.0",
+  "description": "A tiny greeting app for the Weftra skills tutorial.",
+  "license": "Apache-2.0",
+  "bin": { "hello-world": "src/index.js" },
+  "scripts": {
+    "test": "node --test"
+  }
+}

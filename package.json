@@ -1,0 +1,12 @@
+{
+  "name": "weftra-skills",
+  "version": "0.1.0",
+  "description": "Model-agnostic agent skills that teach Weftra's conventions and hand work to the governed platform.",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/Weftra/weftra-skills",
+  "repository": { "type": "git", "url": "git+https://github.com/Weftra/weftra-skills.git" },
+  "bin": { "weftra-skills": "bin/install.js" },
+  "files": ["skills", "bin", "README.md", "LICENSE", "NOTICE"],
+  "keywords": ["weftra", "skills", "claude-code", "agent", "governed-autonomy"],
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "weftra-skills",
+  "version": "0.1.0",
+  "description": "Teach Weftra's conventions in any repo with any coding agent, and hand the work to the governed platform where the guarantees hold.",
+  "author": { "name": "Weftra" },
+  "homepage": "https://github.com/Weftra/weftra-skills",
+  "license": "Apache-2.0",
+  "keywords": ["weftra", "governed-autonomy", "skills", "definition-of-ready", "work-dependency-graph"]
+}

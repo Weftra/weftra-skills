@@ -1,0 +1,15 @@
+{
+  "name": "weftra-skills",
+  "owner": { "name": "Weftra" },
+  "metadata": {
+    "description": "Weftra's model-agnostic skills marketplace — conventions for governed autonomous delivery.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "weftra-skills",
+      "source": ".",
+      "description": "Four small skills that teach Weftra's conventions (enrol, definition-of-ready, governed review hand-off, work-graph tickets) and hand work to the governed platform. Apache-2.0."
+    }
+  ]
+}
