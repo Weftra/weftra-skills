@@ -20,7 +20,9 @@ Do not try to "just pass the spec to review so you don't have to resubmit." The 
 
 ## Process
 
-### 1. Submit the work with the spec carried verbatim
+### 1. Submit the work — the one time the spec enters
+
+The verbatim spec is carried **at submission, never at review**. This `POST /api/features` is the single point the spec enters the system; the reviewer later grades the branch against it, and you never send the spec again — not to review, not to fix. (That is the whole reason a review request takes no rubric: there is nothing left to send.)
 
 Submit through the project key (a tenant credential — keep it out of argv, URLs, and logs). Carry the spec as `spec_content` so Weftra writes it byte-for-byte and the reviewer can verify it:
 
