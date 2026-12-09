@@ -89,7 +89,9 @@ Declare only what the project genuinely needs. Every command you list runs **ins
 
 ### 4. Submit the first feature
 
-Enrolment is not done until the project has handed Weftra one piece of work. Pick the top roadmap item, point at (or write) its spec under `specs/`, and submit:
+Enrolment is not done until the project has handed Weftra one piece of work. Pick the top roadmap item, point at (or write) its spec under `specs/`, and submit.
+
+> **Transport — MCP or REST.** If your agent has Weftra's MCP tools connected, submit with the `submit_feature` tool instead of `curl`; Weftra's MCP server is a 1:1 adapter over these same project-key routes, so it is the same governed submission with a validated schema. The `curl` form below is the fallback for any agent without the connector. The conventions in this skill are identical either way.
 
 ```bash
 curl -sS -X POST "$WEFTRA_URL/api/features" \

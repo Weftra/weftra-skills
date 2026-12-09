@@ -9,6 +9,8 @@ Hand a unit of work to Weftra's **governed reviewer** and read back its verdict.
 
 **You are running in the user's own agent, outside Weftra's trust boundary.** You cannot review anything *as* Weftra — you have no sandbox, no attestation, no tamper-evident ledger, and no separation of duties. Any "review" this agent performs is advisory. The binding verdict is the platform's, recorded on its ledger. This skill's whole job is to get the work *across the boundary* to that reviewer and relay what it says.
 
+**Transport — MCP or REST.** If your agent has Weftra's MCP tools connected, prefer them over `curl`: `submit_feature` to submit (carry the spec as `spec_content`), and `get_feature_status` / `await_feature` to read the verdict. Weftra's MCP server is a 1:1 adapter over the project-key REST routes shown below, so the governance is identical — and note that the admin-only security-review trigger is deliberately *not* an MCP tool, which is the same rule this skill states: your agent submits and reads, it never triggers the review. The `curl` forms below are the fallback for agents without the connector.
+
 ## The one rule that makes the grade trustworthy
 
 **The spec enters the system once, at submission, and no review request may carry a rubric.** This is the heart of the hand-off:
