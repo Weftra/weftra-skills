@@ -51,6 +51,21 @@ npx github:Weftra/weftra-skills install --dir PATH # → a directory you choose
 Or just copy the folders under [`skills/`](skills/) into your agent's skills directory by hand —
 each is self-contained.
 
+## Connect the Weftra MCP (optional)
+
+The skills work without any connection. Once you've enrolled and have a project key, you can connect
+Weftra's **MCP** so the `enrol` and `governed-review-handoff` skills use the typed tools
+(`submit_feature`, `get_feature_status`, …) instead of `curl` — same governed routes, just a cleaner
+transport. On **Claude Code** the installer wires it for you:
+
+```
+npx github:Weftra/weftra-skills install --with-mcp --mcp-url https://<your-instance>
+export WEFTRA_PROJECT_KEY=<your project key>   # referenced from env, never written to disk
+```
+
+For **Cursor, Codex, and other MCP clients**, see [`docs/connect-mcp.md`](docs/connect-mcp.md). A
+connection is a convenience, not a requirement.
+
 ## Tutorial
 
 [`docs/tutorial-hello-world.md`](docs/tutorial-hello-world.md) walks a tiny hello-world repo through
