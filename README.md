@@ -66,6 +66,17 @@ export WEFTRA_PROJECT_KEY=<your project key>   # referenced from env, never writ
 For **Cursor, Codex, and other MCP clients**, see [`docs/connect-mcp.md`](docs/connect-mcp.md). A
 connection is a convenience, not a requirement.
 
+## Setting up a project
+
+Onboarding runbooks covering the full order (operator + tenant steps), including the
+default-deny **egress allowlist** and the **env check** that proves the environment provisions
+before any feature runs:
+
+- [`docs/setup-existing-repo.md`](docs/setup-existing-repo.md) — a repo that already has code
+  (propose → review → create → env-check → enrol → submit).
+- [`docs/setup-blank-repo.md`](docs/setup-blank-repo.md) — a brand-new empty repo (declare the
+  environment, optional spec-kit scaffold, first feature builds the skeleton).
+
 ## Tutorial
 
 [`docs/tutorial-hello-world.md`](docs/tutorial-hello-world.md) walks a tiny hello-world repo through

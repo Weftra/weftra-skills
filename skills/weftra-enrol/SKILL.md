@@ -83,9 +83,26 @@ data_dirs: []      # external read-only data the agent needs, by absolute source
 services: []       # ephemeral service deps (e.g. a Postgres the sandbox starts)
 env: {}            # non-secret env the commands need
 spec_path: specs   # where authored specs live on the branch
+runtime_egress_allowlist: []   # hosts your build/tests fetch from (see note below)
 ```
 
 Declare only what the project genuinely needs. Every command you list runs **inside Weftra's sandbox**, not here — that is the point: the risky part happens where the boundary holds.
+
+> **Egress is default-deny — allowlist your dependency hosts.** Weftra's sandbox blocks all
+> outbound network except the hosts you list in `runtime_egress_allowlist` (plus the repo's git
+> host). A `setup_command` like `go mod download`, `npm ci`, `pip install` or `cargo fetch` will
+> **fail at the provision stage** if its registry host is not allowlisted. List the hosts your
+> toolchain actually reaches, for example:
+>
+> - **Go:** `proxy.golang.org`, `sum.golang.org`, `storage.googleapis.com`, `github.com`, `objects.githubusercontent.com`
+> - **npm:** `registry.npmjs.org`, `objects.githubusercontent.com`, `release-assets.githubusercontent.com`
+> - **pip:** `pypi.org`, `files.pythonhosted.org`
+> - **cargo:** `crates.io`, `static.crates.io`, `index.crates.io`, `github.com`
+>
+> The operator sets this with the same `PATCH` call as the other fields (it is self-configurable),
+> and the operator's **env check** (`POST /api/projects/:id/env/check`) is the cheapest way to
+> prove it is right before any feature runs — see
+> [`docs/setup-existing-repo.md`](../../docs/setup-existing-repo.md) for the full onboarding order.
 
 ### 4. Submit the first feature
 
