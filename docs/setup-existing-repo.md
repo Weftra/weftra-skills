@@ -124,3 +124,10 @@ runs the declared gates, and opens a draft PR. See the enrol skill and
 So there is intentionally **no tenant skill and no MCP tool for propose/env-check** — a project key
 must not be able to make Weftra clone-and-analyze or provision arbitrary repos. They stay with the
 operator; this guide is their documentation.
+
+> **Decision (why not an operator MCP either, for now).** These *could* live on a separate
+> operator-credentialed MCP profile — the route guards would still refuse a project key — but
+> onboarding is a once-per-project action, and exposing it would mean a standing admin/approver
+> credential in a client config for a rare convenience. It is deliberately kept to the dashboard /
+> admin API with a human in the loop. An operator MCP profile (env-check first) becomes worthwhile
+> only if **bulk, agent-driven enrollment** is built; until then it is intentionally out of scope.
