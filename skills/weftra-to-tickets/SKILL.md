@@ -70,6 +70,29 @@ perspective — not a layer-by-layer implementation list.
 
 The acceptance criteria are what a governed reviewer would grade the slice against — make each observable.
 
+## Declaring the edges in Weftra
+
+The ticket map is the plan; the edges only become load-bearing once you declare them on the
+submitted features. **Submit the features first** (each `POST /api/features` returns an id), then add
+one edge per real blocker — the edge is a separate call, there is no dependency field on submit:
+
+```bash
+# "ticket B is blocked by ticket A": on B's feature id, declare depends_on A
+curl -sS -X POST "$WEFTRA_URL/api/features/<B_id>/relationships" \
+  -H "Authorization: Bearer $WEFTRA_PROJECT_KEY" -H "Content-Type: application/json" \
+  -d '{"relationship":"depends_on","to_type":"feature","to_id":"<A_id>"}'
+```
+
+A queued feature carrying an unsatisfied `depends_on`/`blocked_by` edge is parked (`blocked`) and
+never runs; it wakes and runs as a fresh build only once **every** blocker is **merged** (an edge is
+satisfied on merge, not merely on implementation — so each slice rebuilds on the real, merged result
+of the one before it, never a stale base). Cycles are rejected. Remove an edge with
+`DELETE /api/features/<B_id>/relationships/<relationship_id>`. (If your agent has the Weftra MCP
+connected, submit with `submit_feature`; the edges are declared with the `curl` above — the MCP has
+no dependency tool yet, so this one step stays REST.) A sibling lever: submit a slice with
+`base_branch` set to the prior slice's branch to *stack* it instead, when you want its diff built on
+top of the other rather than gated behind a merge.
+
 ## Completion criteria
 
 Done when every ticket is a vertical slice, demoable, and one-context-window-sized; every blocking edge is justified by a real dependency; and the frontier (the unblocked tickets) is non-empty — there is always something to start. The numbered files are written in dependency order.

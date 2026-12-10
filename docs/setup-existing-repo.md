@@ -112,6 +112,28 @@ the environment — never committed.
 runs the declared gates, and opens a draft PR. See the enrol skill and
 [`governed-review-handoff`](../skills/weftra-governed-review-handoff/SKILL.md).
 
+### Building a train of features in order
+
+If you submit several features that touch the same files (a modernization train, a refactor across
+increments), tell Weftra the order — otherwise, at concurrency ≥ 1, they all build in parallel off
+the same baseline and collide when each merges. Two levers:
+
+- **Dependency edges (the sequencer).** After submitting, declare `depends_on`/`blocked_by` edges:
+  ```bash
+  curl -sS -X POST "$WEFTRA_URL/api/features/<B_id>/relationships" \
+    -H "Authorization: Bearer $WEFTRA_PROJECT_KEY" -H "Content-Type: application/json" \
+    -d '{"relationship":"depends_on","to_type":"feature","to_id":"<A_id>"}'
+  ```
+  B parks `blocked` until A is **merged**, then wakes and rebuilds on the real merged base — so no
+  stale-base and no mutual conflicts. A linear chain (C→B→A) serializes a train that all edits the
+  same files; branch the edges where slices are genuinely independent. Edges are a **post-submit**
+  REST call (no dependency field on `POST /api/features`, and the MCP has no dependency tool yet).
+- **`base_branch` stacking.** Submit B with `base_branch` set to A's feature branch to build B's
+  diff *on top of* A rather than gating behind a merge — useful for a tightly coupled stack.
+
+The [`weftra-to-tickets`](../skills/weftra-to-tickets/SKILL.md) skill produces exactly this graph
+from a plan.
+
 ---
 
 ### Operator vs project, at a glance
